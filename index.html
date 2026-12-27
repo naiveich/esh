@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>esh — Егор Шиглаев · VFX</title>
+<meta name="description" content="Егор Шиглаев — VFX-художник. Симуляции в Houdini и композитинг в Nuke для рекламы, клипов и коротких роликов.">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--green:#bcff78;--pad:clamp(20px,5vw,90px)}
+body{margin:0;background:#090a0c;color:#fafafa;font:16px Arial,sans-serif}
+main,header,footer{max-width:1700px;margin:auto;padding:0 var(--pad)}
+header,nav,footer,.actions,.tools{display:flex;align-items:center;gap:24px}
+header,footer{justify-content:space-between;padding-block:26px}
+a,button{color:inherit;background:none;border:0;text-decoration:none;cursor:pointer;font:inherit;padding:0}
+a:hover,button:hover,[aria-pressed=true]{color:var(--green)}
+:focus-visible{outline:2px solid var(--green);outline-offset:4px}
+.brand{font-size:38px;letter-spacing:-3px;font-weight:bold}
+#languages{font:14px monospace;color:#aaa;display:flex;gap:6px}
+.hero{display:grid;grid-template-columns: minmax(0, .8fr) minmax(0,1.2fr);align-items:center;gap:5vw;padding:clamp(18px,3vw,54px) 0}
+.intro{position:relative;isolation:isolate;padding:22px 0}
+canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.72;mask-image:linear-gradient(transparent,black 25%,black 55%,transparent 90%)}
+h1{font-size:clamp(90px,16vw,280px);letter-spacing:-.095em;line-height:.84;margin:0 0 25px -.045em}
+small{font:14px/1.5 monospace;text-transform:uppercase;letter-spacing:.03em}
+small:before{content:"";display:inline-block;width:9px;height:9px;background:var(--green);border-radius:50%;margin-right:10px}
+p{color:#d3d4d7;line-height:1.55}
+.intro p{max-width:37ch;margin:16px 0 24px}
+.actions,.tools{flex-wrap:wrap;gap:16px}
+.action{display:inline-block;background:var(--green);color:#111;border-radius:30px;padding:13px 20px;font-weight:bold}
+.action:hover{background:white;color:#111}
+.email{overflow-wrap:anywhere;border-bottom:1px solid #999;padding-bottom:3px}
+#pause{margin-left:auto;border:1px solid #ffffff50;width:36px;height:36px;border-radius:50%;font-size:14px}
+#works{margin-top:24px}
+footer{border-top:1px solid #333;margin-top:45px;flex-wrap:wrap;padding-block:36px}
+dialog{background:#121316;color:white;border:1px solid #333;width:min(94%,540px);padding:30px;max-height:92svh}
+dialog::backdrop{background:#000c}
+dialog h2{margin:0 0 22px}
+.x{float:right;font-size:26px;width:36px;height:36px;margin-top:-6px}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:980px){.hero{gap:3vw;grid-template-columns:1fr 1.15fr}.intro p{font-size:16px}.actions{gap:14px}nav{gap:18px}}
+@media(max-width:740px){.hero{grid-template-columns:1fr;gap:10px;padding:0}.intro{padding:10px 0 16px}h1{font-size:clamp(108px,31vw,175px);margin-bottom:16px}.intro p{margin:12px 0 16px;max-width:48ch}header{padding-block:14px}nav{gap:14px;font-size:15px}.brand{font-size:32px}#works{margin-top:18px}footer{align-items:flex-start;flex-direction:column}#pause{position:absolute;right:0;top:24px}small{font-size:13px}}
+@media(max-width:520px){header nav .email,header nav a[href^="https"]{display:none}nav{gap:12px}nav button{white-space:nowrap}.actions{font-size:15px}.action{padding:12px 15px}}
+@media(max-width:370px){header .brand{font-size:27px}nav{font-size:14px;gap:9px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body id="top">
+<header>
+<a class="brand" href="#top">esh</a>
+<nav>
+<a href="#works" data-copy="work">Работы</a>
+<button id="bio" data-copy="about">Обо мне</button>
+<a class="email" href="mailto:qnaiveeeee@gmail.com" data-copy="mail">Почта</a>
+<a href="https://t.me/naiveich" target="_blank" rel="noopener">Telegram</a>
+<span id="languages"><button lang="ru" aria-label="Русский">RU</button>/<button lang="en" aria-label="English">EN</button></span>
+</nav>
+</header>
+<main>
+<section class="hero">
+<div class="intro">
+<canvas aria-hidden="true"></canvas>
+<h1>esh</h1>
+<small data-copy="role">Егор Шиглаев · VFX</small>
+<p data-copy="intro"></p>
+<div class="actions">
+<a href="https://t.me/naiveich" target="_blank" rel="noopener" class="action" data-copy="contact">Обсудить проект</a>
+<a class="email" href="mailto:qnaiveeeee@gmail.com">qnaiveeeee@gmail.com</a>
+<button id="pause"></button>
+</div>
+</div>
+<div id="featured"></div>
+</section>
+<style>
+#tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px}
+.tile{display:block;width:100%;text-align:left;font-size:18px;font-weight:bold}
+.tile span{display:block;position:relative;overflow:hidden;background:#17191b;aspect-ratio:16/9}
+.tile span:after{content:"▶";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#000a;color:white;font-size:18px;padding:17px 19px;border-radius:50%}
+.tile:hover span:after,.tile:focus-visible span:after{background:var(--green);color:#111}
+.tile img,iframe{width:100%;aspect-ratio:16/9;object-fit:cover;border:0;display:block}
+.tile strong{display:block;margin-top:12px}
+#featured .tile{font-size:22px}
+#featured span:after{font-size:22px;padding:21px 24px}
+#player{width:min(94%,1060px,140svh);padding:24px}
+#player .tools{margin-top:18px;justify-content:space-between}
+#player #drive{color:#ccc;font-size:14px}
+#player #drive:hover{color:var(--green)}
+#player #next{font-weight:bold}
+@media(max-width:650px){#tiles{grid-template-columns:1fr;gap:24px}dialog,#player{padding:16px}#player .tools{justify-content:flex-start}}
+@media(prefers-reduced-motion:no-preference){.tile img{transition:transform .35s}.tile:hover img{transform:scale(1.035)}}
+</style>
+<section id="works" aria-label="Portfolio"><div id="tiles"></div></section>
+
+
+<dialog id="player"><button class="x">×</button><h2></h2><div id="screen"></div>
+<div class="tools"><button id="next" hidden></button><a id="drive" target="_blank" rel="noopener"></a>
+<a class="action" href="https://t.me/naiveich" target="_blank" rel="noopener" data-copy="contact"></a></div></dialog>
+
+</main>
+<footer>
+<a class="brand" href="#top">esh</a>
+<div class="actions">
+<a href="https://t.me/naiveich" target="_blank" rel="noopener">Telegram · @naiveich</a>
+<a class="email" href="mailto:qnaiveeeee@gmail.com">qnaiveeeee@gmail.com</a>
+</div>
+</footer>
+<dialog id="about">
+<button class="x" aria-label="Закрыть">×</button>
+<h2 data-copy="role"></h2><p data-copy="description"></p>
+<div class="actions"><a class="action" href="https://t.me/naiveich" target="_blank" rel="noopener">@naiveich</a>
+<a class="email" href="mailto:qnaiveeeee@gmail.com">qnaiveeeee@gmail.com</a></div>
+</dialog>
+<script>
+const q=s=>document.querySelector(s),all=s=>document.querySelectorAll(s)
+const copy={
+ru:{work:'Работы',about:'Обо мне',mail:'Почта',role:'Егор Шиглаев · VFX',contact:'Написать в Telegram',close:'Закрыть',
+intro:'Создаю визуальные эффекты для рекламы и клипов. Симуляции в Houdini, композитинг в Nuke.',
+description:'Работаю с частицами, огнём, дымом и разрушениями. Могу сделать отдельный эффект для вашего кадра или собрать короткий CG-ролик. Пришлите референс, длительность и срок сдачи, чтобы я мог оценить работу.'},
+en:{work:'Work',about:'About',mail:'Email',role:'Egor Shiglaev · VFX',contact:'Message on Telegram',close:'Close',
+intro:'I create visual effects for commercials and music videos using Houdini for simulations and Nuke for compositing.',
+description:'I work with particles, fire, smoke and destruction. I can create an effect for a single shot or put together a short CG video. Send a reference, the duration and deadline for a quote.'}}
+function sync(){
+ const label=playing?tr('Остановить анимацию','Pause animation'):tr('Запустить анимацию','Play animation')
+ q('#pause').textContent=playing?'Ⅱ':'▶'
+ q('#pause').setAttribute('aria-label',label)
+ q('#pause').title=label
+}
+function selectLang(lang){
+ document.documentElement.lang=lang
+ document.title='esh — '+copy[lang].role
+ all('[data-copy]').forEach(el=>el.textContent=copy[lang][el.dataset.copy])
+ all('#languages button').forEach(b=>b.setAttribute('aria-pressed',String(b.lang===lang)))
+ all('dialog .x').forEach(b=>b.setAttribute('aria-label',copy[lang].close))
+ sync()
+ translate()
+ try{localStorage.setItem('esh-lang',lang)}catch{}
+}
+q('#bio').onclick=()=>q('#about').showModal()
+all('dialog .x').forEach(b=>b.onclick=()=>b.closest('dialog').close())
+all('#languages button').forEach(b=>b.onclick=()=>selectLang(b.lang))
+q('#pause').onclick=()=>{playing=!playing;sync()}
+</script>
+<script src="art.js"></script>
+<script src="works.js"></script>
+<script src="gallery.js"></script>
+<script>
+let lang='ru'
+try{if(localStorage.getItem('esh-lang')==='en')lang='en'}catch{}
+selectLang(lang)
+
+</script>
+</body>
+</html>
